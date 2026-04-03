@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎂 29/3 | عيد ميلاد ملك</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* منع التحديد المزعج */
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', 'Noto Sans Arabic', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1e2a2e 0%, #0f1a1f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+        }
+
+        .password-card, .secret-card {
+            background: rgba(25, 35, 40, 0.92);
+            backdrop-filter: blur(12px);
+            border-radius: 48px;
+            padding: 2rem 2rem 2.5rem;
+            max-width: 560px;
+            width: 100%;
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5), 0 0 0 1px rgba(210, 180, 140, 0.2);
+            text-align: center;
+            animation: fadeUp 0.6s ease-out;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .lock-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        h2 {
+            color: #eeddbb;
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+            font-size: 1.7rem;
+        }
+
+        .input-group {
+            background: #1e2c2f;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            border: 1px solid #b88b5a;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-group input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 1rem 1.5rem;
+            font-size: 1rem;
+            color: #f2e3c9;
+            outline: none;
+            font-family: monospace;
+            text-align: center;
+        }
+
+        .input-group input::placeholder {
+            color: #d4a373;
+            font-family: 'Segoe UI', 'Tahoma', sans-serif;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .unlock-btn {
+            background: #b87b4a;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 40px;
+            color: #1e1f2c;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.2s;
+        }
+
+        .unlock-btn:hover {
+            background: #d69963;
+            transform: scale(0.98);
+        }
+
+        .error-msg {
+            color: #f3a683;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            background: #3b2a2a60;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+        }
+
+        /* الصفحة السرية */
+        .secret-card {
+            background: #253237;
+            border: 1px solid #c49a6c60;
+        }
+
+        .heart-title {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            animation: softBeat 1.8s infinite ease;
+        }
+
+        @keyframes softBeat {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        .years-badge {
+            background: #3a4a4f;
+            display: inline-block;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            color: #f0cf9f;
+            margin-bottom: 1.2rem;
+            font-weight: bold;
+        }
+
+        .love-message-box {
+            background: #2a3b40;
+            border-radius: 38px;
+            padding: 1.8rem;
+            margin: 1rem 0;
+        }
+
+        .big-love-text {
+            font-size: 2rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #f5d6b3, #e9bc8b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.8rem;
+        }
+
+        .special-date {
+            background: #1e2f33;
+            border-radius: 60px;
+            padding: 0.7rem 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1rem;
+            color: #fadcb9;
+            margin: 0.8rem 0;
+            border: 1px dashed #c49a6c;
+        }
+
+        .message-note {
+            color: #dacbaa;
+            line-height: 1.7;
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .footer-love {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #ad8f6b;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* تأثير الكتابة حرف حرف */
+        .typewriter {
+            display: inline-block;
+            font-size: 1.4rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ffd89b, #f5b87a);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.8rem 0;
+            min-height: 70px;
+            direction: ltr;
+            font-family: monospace;
+            letter-spacing: 2px;
+        }
+
+        .love-line {
+            font-size: 1rem;
+            color: #f5cfaa;
+            margin: 0.7rem 0;
+            padding: 0.3rem;
+            border-radius: 20px;
+            background: #1e2f3360;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة إدخال الباسورد -->
+    <div id="passwordScreen" class="password-card">
+        <div class="lock-icon">🔐🎂</div>
+        <h2>اكتبي اجمل ما املك 💕</h2>
+        <div class="input-group">
+            <input type="password" id="passwordInput" placeholder="حطي الباسورد هنا يروحي" autocomplete="off">
+        </div>
+        <button class="unlock-btn" id="unlockBtn">
+            ✨ افتحي القلب ✨
+        </button>
+        <div id="errorMsg" class="error-msg" style="display: none;">💔 الباسورد مش صحيح، جربي تاني يا أجمل حاجة في حياتي</div>
+    </div>
+
+    <!-- الصفحة السرية (عيد ميلاد + كلام حب + حرف حرف) -->
+    <div id="secretScreen" class="secret-card hidden">
+        <div class="heart-title">🎂🎉🎂</div>
+        <div class="years-badge">🎈 عيد ميلاد حبيبتي ملك 🎈</div>
+        <h2 style="color:#f2dbc0; margin-bottom: 0.2rem;">✨ ياروح قلبي ✨</h2>
+        
+        <div class="love-message-box">
+            <div class="big-love-text">قد إيه أنا بحبها؟</div>
+            <div style="font-size: 2rem; margin: 0.2rem 0;">♾️💗♾️</div>
+            <div class="message-note">
+                كل سنة وانتي طيبة يا أجمل حاجة في حياتي.<br>
+                عيد ميلاد سعيد يا ملك قلبي 🤍<br>
+                أنا مش مصدق إن النهاردة يوم ميلادك، أنا عايز أقولك حاجة...
+            </div>
+        </div>
+
+        <!-- تأثير كتابة "أنا بحبك" حرف حرف -->
+        <div id="typewriterMessage" class="typewriter"></div>
+
+        <!-- الكلام الحلو الإضافي (بالضبط زي ما طلبت) -->
+        <div class="love-line">✨ كل سنة وانتى أجمل حاجة حصلتلي في حياتي ✨</div>
+        <div class="love-line">🤲 ربنا يخليكي ليا وميحرمنيش منك ياروح قلبي 🤲</div>
+        
+        <div class="special-date">
+            🎂 عيد ميلادك: <strong>29/3</strong>
+            <span>❤️</span>
+        </div>
+        <div class="message-note" style="background:#1e2f33; border-radius: 28px; padding: 1rem;">
+            من 29/3 وأنا بحبك أكثر كل سنة.<br>
+            كل سنة وانتي أجمل وأغلى حاجة عندي ❤️‍🔥
+        </div>
+        <div class="footer-love">
+            🔓 دايمًا فاتحة قلبي ليكي — أنا ملكك
+        </div>
+    </div>
+
+    <script>
+        // ✅ الباسورد = 29/3
+        const CORRECT_PASSWORD = "29/3";
+
+        const passwordScreen = document.getElementById('passwordScreen');
+        const secretScreen = document.getElementById('secretScreen');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const passwordInput = document.getElementById('passwordInput');
+        const errorMsgDiv = document.getElementById('errorMsg');
+
+        let typewriterInterval = null;
+
+        function startTypewriterEffect() {
+            const message = "🤍 أنا بحبك 🤍";
+            const element = document.getElementById('typewriterMessage');
+            if (!element) return;
+
+            if (typewriterInterval) clearInterval(typewriterInterval);
+            element.textContent = "";
+            let index = 0;
+
+            typewriterInterval = setInterval(() => {
+                if (index < message.length) {
+                    element.textContent += message[index];
+                    index++;
+                } else {
+                    clearInterval(typewriterInterval);
+                    typewriterInterval = null;
+                }
+            }, 200);
+        }
+
+        function checkPasswordAndOpen() {
+            const enteredPassword = passwordInput.value.trim();
+            if (enteredPassword === CORRECT_PASSWORD) {
+                passwordScreen.classList.add('hidden');
+                secretScreen.classList.remove('hidden');
+                errorMsgDiv.style.display = 'none';
+                startTypewriterEffect();
+            } else {
+                errorMsgDiv.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+                setTimeout(() => {
+                    if (errorMsgDiv.style.display === 'block') {
+                        errorMsgDiv.style.display = 'none';
+                    }
+                }, 2500);
+            }
+        }
+
+        unlockBtn.addEventListener('click', checkPasswordAndOpen);
+        passwordInput.addEventListener('keypress', function(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                checkPasswordAndOpen();
+            }
+        });
+    </script>
+</body>
+</html>
